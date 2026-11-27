@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EventHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+    <h2 class="logo">EventHub</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="registrations.html">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    </nav>
+</header>
+
+<main>
+
+<section class="about">
+    <h2>Explore Our Events</h2>
+    <p>Discover exciting workshops, seminars, coding competitions, cultural programmes, and career development sessions happening at our institution.</p>
+</section>
+
+<section class="event-search">
+    <h2>Find Your Event</h2>
+    <div class="search-controls">
+    <input type="text" id="searchInput" placeholder="Search events by name..." onkeyup="searchEvents()">
+        <select id="categoryFilter" onchange="filterEvents()">
+        <option value="All">All Categories</option>
+        <option value="Technical Workshop">Technical Workshop</option>
+        <option value="Seminar">Seminar</option>
+        <option value="Coding Competition">Coding Competition</option>
+        <option value="Cultural Event">Cultural Event</option>
+        <option value="Career Development">Career Development</option>
+        </select>
+    </div>
+</section>
+
+<section class="upcoming-events" data-page="events">
+    <div class="event-container" id="eventContainer"></div>
+        <p id="noEvents" class="no-data-msg" style="display: none;">No matching events found!</p>
+</section>
+
+</main>
+
+    <div id="eventModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Event Title</h2>
+            <p class="category" id="modalCategory">Category</p>
+            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+            <p><strong>Time:</strong> <span id="modalTime"></span></p>
+            <p><strong>Venue:</strong> <span id="modalVenue"></span></p>
+            <p><strong>Organizer:</strong> <span id="modalOrganizer"></span></p>
+            <p><strong>Registration Fee:</strong> <span id="modalFee"></span></p>
+            <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+
+            <div class="modal-actions"><a id="modalRegisterLink" href="registrations.html" class="btn">Register Now</a>
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h2>EventHub</h2>
+        <p>Event Management and Registration Portal</p>
+        <p>Email: eventhub@gmail.com | Contact: +91 7025550380</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+            <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2026 EventHub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/events.js"></script>
+</body>
+</html>

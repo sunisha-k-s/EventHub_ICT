@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub - Event Management Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">EventHub</h2>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="registrations.html">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+            <h1>Discover Events. Create Memories.</h1>
+            <p>Explore exciting workshops, seminars, coding competitions, cultural programmes, and career development sessions happening at our institution.</p>
+            <a href="events.html" class="btn">Explore Events</a>
+            <a href="registrations.html" class="btn btn-secondary">Register Now</a>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2>About EventHub</h2>
+            <p>EventHub is an online event management and registration portal designed for students and faculty members. Our institution organizes technical workshops, coding competitions, expert seminars, cultural programmes, and career development sessions throughout the year. Use EventHub to browse upcoming events, check event details, register online, and track your registrations effortlessly.</p>
+        </section>
+
+        <section class="upcoming-events" data-page="home">
+            <h2>Upcoming Events</h2>
+            <div class="event-container" id="eventContainer"></div>
+            <a href="events.html" class="btn view-all">View All Events</a>
+        </section>
+
+        <section class="dashboard">
+            <h2>Event Statistics</h2>
+            <div class="dashboard-container">
+                <div class="stat-card">
+                <h3 id="totalEvents">0</h3>
+                <p>Total Events</p>
+                </div>
+
+                <div class="stat-card">
+                <h3 id="totalRegistrations">0</h3>
+                <p>Total Registrations</p>
+                </div>
+
+                <div class="stat-card">
+                <h3 id="technicalEvents">0</h3>
+                <p>Technical Events</p>
+                </div>
+
+                <div class="stat-card">
+                <h3 id="culturalEvents">0</h3>
+                <p>Cultural Events</p>
+                </div>
+
+                <div class="stat-card">
+                <h3 id="cancelledRegistrations">0</h3>
+                <p>Cancelled Registrations</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="eventModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Event Title</h2>
+            <p class="category" id="modalCategory">Category</p>
+            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+            <p><strong>Time:</strong> <span id="modalTime"></span></p>
+            <p><strong>Venue:</strong> <span id="modalVenue"></span></p>
+            <p><strong>Organizer:</strong> <span id="modalOrganizer"></span></p>
+            <p><strong>Registration Fee:</strong> <span id="modalFee"></span></p>
+            <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+            <div class="modal-actions"><a id="modalRegisterLink" href="registrations.html" class="btn">Register Now</a>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h2>EventHub</h2>
+        <p>Event Management and Registration Portal</p>
+        <p>Email: eventhub@gmail.com | Contact: +91 7025550380</p>
+        <div class="social-links">
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2026 EventHub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/events.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

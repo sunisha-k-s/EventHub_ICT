@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register &amp; My Registrations - EventHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+    <h2 class="logo">EventHub</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="registrations.html" class="active">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    </nav>
+ </header>
+
+<main>
+    <section class="about">
+    <h2>Event Registration</h2>
+    <p>Fill out the form below to register for an upcoming event and manage your existing registrations.</p>
+    </section>
+
+    <section class="registration-section">
+        <div class="form-container">
+        <h2>Register for an Event</h2>
+
+        <form id="registrationForm" onsubmit="return registerParticipant(event)" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" placeholder="Enter your email address">
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobile" maxlength="10" placeholder="Enter 10-digit mobile number">
+                <span class="error-msg" id="mobileError"></span>
+            </div>
+
+            <div class="form-group">
+            <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            <span class="error-msg" id="genderError"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="department">Department <span class="required">*</span></label>
+                
+            <select id="department">
+                <option value="">-- Select Department --</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics and Communication">Electronics and Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+            </select>
+                    
+            <span class="error-msg" id="deptError"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="yearOfStudy">Year of Study <span class="required">*</span></label>
+            <select id="yearOfStudy">
+                <option value="">-- Select Year of Study --</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Faculty / Staff">Faculty / Staff</option>
+            </select>
+            
+            <span class="error-msg" id="yearError"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="selectedEvent">Selected Event <span class="required">*</span></label>
+            <select id="selectedEvent">
+                <option value="">-- Select an Event --</option>
+            </select>
+           
+            <span class="error-msg" id="eventError"></span>
+            </div>
+
+            <div class="form-group">
+            <label>Areas of Interest <span class="required">*</span></label>
+                <div class="checkbox-group">
+                <label><input type="checkbox" name="interest" value="Web Development"> Web Development</label>
+                <label><input type="checkbox" name="interest" value="Artificial Intelligence"> Artificial Intelligence</label>
+                <label><input type="checkbox" name="interest" value="Competitive Coding"> Competitive Coding</label>
+                <label><input type="checkbox" name="interest" value="Cultural Activities"> Cultural Activities</label>
+                <label><input type="checkbox" name="interest" value="Career Development"> Career Development</label>
+                </div>
+            
+            <span class="error-msg" id="interestError"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="comments">Additional Comments</label>
+            <textarea id="comments" rows="3" placeholder="Any questions or comments (optional)"></textarea>
+            </div>
+
+            <div class="form-buttons">
+            <button type="submit" class="btn">Register Now</button>
+            <button type="reset" class="btn btn-secondary" onclick="clearFormMessages()">Clear Form</button>
+            </div>
+        </form>
+
+   <div id="registrationSuccess" class="success-box" style="display: none;">
+   <h3>Registration Successful!</h3>
+        <div id="submittedDetails"></div>
+   </div>
+</div>
+
+</section>
+
+<section class="my-registrations">
+<h2>My Registrations</h2>
+    <div class="table-responsive">
+    <table id="registrationsTable">
+        <thead>
+            <tr>
+                <th>Registration ID</th>
+                <th>Participant Name</th>
+                <th>Email Address</th>
+                <th>Selected Event</th>
+                <th>Registration Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="registrationsBody"></tbody>
+    </table>
+    </div>
+
+    <p id="noRegistrations" class="no-data-msg" style="display: none;">No registrations found yet. Please register for an event using the form above.</p>
+</section>
+</main>
+
+    <div id="eventModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Event Title</h2>
+            <p class="category" id="modalCategory">Category</p>
+            <p><strong>Date:</strong> <span id="modalDate"></span></p>
+            <p><strong>Time:</strong> <span id="modalTime"></span></p>
+            <p><strong>Venue:</strong> <span id="modalVenue"></span></p>
+            <p><strong>Organizer:</strong> <span id="modalOrganizer"></span></p>
+            <p><strong>Registration Fee:</strong> <span id="modalFee"></span></p>
+            <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+            <div class="modal-actions"><a id="modalRegisterLink" href="registrations.html" class="btn">Register Now</a>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h2>EventHub</h2>
+        <p>Event Management and Registration Portal</p>
+        <p>Email: eventhub@gmail.com | Contact: +91 9876543210</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+            <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2026 EventHub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/events.js"></script>
+    <script src="js/registration.js"></script>
+</body>
+</html>
